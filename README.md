@@ -1,10 +1,12 @@
-# 灵动岛偏移 · jinsb 插件源
+# jinsb 插件源
 
-这是 `cn.llld.ldd`（灵动岛偏移）的 jinsb JS 插件源，由原 roothide deb 移植而来。
+jinsb 的 JS 插件源，包含：
 
-在 jinsb App 的 **Sources** 页面添加下面任意一个地址：
+- **灵动岛偏移** `cn.llld.ldd 1.2`：左右/上下偏移与 transform 大小调节
+- **Eneko 视频壁纸** `cn.eneko.jinsb 1.0`：锁屏/主屏视频壁纸
+- **取消锁屏压暗** `cn.nodim.jinsb 1.0`：去掉 iOS 26+ 锁屏出现通知时壁纸自动压暗
 
-- 推荐（jsDelivr 镜像）：`https://cdn.jsdelivr.net/gh/a2058668308-oss/jinsb-source@main/repo.json`
-- GitHub Pages：`https://a2058668308-oss.github.io/jinsb-source/repo.json`
+在 jinsb App 的 **Sources** 页面添加源地址（二选一）：
 
-更新 `repo.json` 后若 CDN 未刷新，可访问 `https://purge.jsdelivr.net/gh/a2058668308-oss/jinsb-source@main/repo.json` 清缓存。
+- jsDelivr：`https://cdn.jsdelivr.net/gh/a2058668308-oss/jinsb-source@main/repo.json`
+- GitHub Pages 暂不可用；jsDelivr 分支缓存未刷新时，可改用对应提交号的地址

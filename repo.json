@@ -1,6 +1,6 @@
 {
- "name": "灵动岛与视频壁纸源",
- "description": "灵动岛偏移（cn.llld.ldd）与 Eneko 视频壁纸（cn.eneko.jinsb）的 jinsb 移植版。",
+ "name": "jinsb 插件源",
+ "description": "灵动岛偏移、Eneko 视频壁纸、取消锁屏压暗 等 jinsb 移植版插件。",
  "packages": [
   {
    "id": "cn.eneko.jinsb",
@@ -23,6 +23,17 @@
    "file": "packages/cn.llld.ldd-1.2.json",
    "sha256": "98730c9a615bb8fd0621ce9ca1994e0ef81d824004396dfbb7fe296d4b303cd2",
    "icon": "icons/cn.llld.ldd.png"
+  },
+  {
+   "id": "cn.nodim.jinsb",
+   "name": "取消锁屏压暗",
+   "version": "1.0",
+   "author": "jinsb 移植",
+   "description": "去掉 iOS 26 起锁屏出现通知时壁纸自动压暗变黑的效果。",
+   "section": "界面",
+   "file": "packages/cn.nodim.jinsb-1.0.json",
+   "sha256": "74c5ac5eafeb84f341d95a48997ca5f4931cfbec3e7cedbd749e126e0e85fb31",
+   "icon": "icons/cn.nodim.jinsb.png"
   }
  ],
  "icon": "icon.png"
