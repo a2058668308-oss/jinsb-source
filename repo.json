@@ -1,0 +1,18 @@
+{
+ "name": "灵动岛偏移源",
+ "description": "灵动岛偏移（cn.llld.ldd）的 jinsb 移植版。",
+ "packages": [
+  {
+   "id": "cn.llld.ldd",
+   "name": "灵动岛偏移",
+   "version": "1.0",
+   "author": "来了老弟",
+   "description": "调节灵动岛（SBSystemApertureWindow）的左右、上下偏移。",
+   "section": "界面",
+   "file": "packages/cn.llld.ldd-1.0.json",
+   "sha256": "f96688626d255d846637475b010dde506797a0b7c012ef42703b5a510de0babc",
+   "icon": "icons/cn.llld.ldd.png"
+  }
+ ],
+ "icon": "icon.png"
+}

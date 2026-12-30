@@ -1,0 +1,33 @@
+{
+ "id": "cn.llld.ldd",
+ "name": "灵动岛偏移",
+ "version": "1.0",
+ "author": "来了老弟",
+ "description": "调节灵动岛（SBSystemApertureWindow）的左右、上下偏移。",
+ "section": "界面",
+ "prefs": [
+  {
+   "key": "lddhx",
+   "title": "左右偏移（向右为正）",
+   "kind": "slider",
+   "default": 0,
+   "min": -155,
+   "max": 605,
+   "step": 1
+  },
+  {
+   "key": "lddzx",
+   "title": "上下偏移（向下为正）",
+   "kind": "slider",
+   "default": 0,
+   "min": -155,
+   "max": 602,
+   "step": 1
+  },
+  {
+   "kind": "note",
+   "title": "单位为点（pt），0 为原位。开关在 Tweaks 页；调整后立即移动当前窗口，不需要重新注入。"
+  }
+ ],
+ "script": "// 灵动岛偏移 -- 移植自 laileld/repo 的 cn.llld.ldd（roothide deb）。\n//\n// 原插件逻辑（反汇编 ldd.dylib）：\n//   - hook -[SBSystemApertureWindow setFrame:]，在调用原方法前把\n//     lddhx（左右偏移）加到 frame.origin.x、lddzx（上下偏移）加到 frame.origin.y；\n//   - 只有偏移值落在 [-150, 1060] 才生效（原插件的越界/垃圾值保护）；\n//   - 设置项来自 cn.llld.llldprefs.plist，这里改用 jinsb 的 package.json 设置；\n//   - 原插件的“启用”开关由 jinsb 的 Tweaks 页开关代替。\n\nfunction readOffset(key) {\n  const v = Math.trunc(Number(pref(key)));\n  if (!isFinite(v)) return 0;\n  return (v >= -150 && v <= 1060) ? v : 0;\n}\n\nlet dx = readOffset(\"lddhx\");\nlet dy = readOffset(\"lddzx\");\nlet bypass = false;   // 自己移动窗口时绕过 hook，避免偏移被叠加两次\nlet applied = false;  // 当前窗口是否已经带上了 dx/dy\n\nif (!cls(\"SBSystemApertureWindow\")) {\n  log(\"SpringBoard 里没有 SBSystemApertureWindow：设备可能没有灵动岛，或系统改了类名\");\n}\n\nhook(\"SBSystemApertureWindow\", \"setFrame:\", (self, orig, frame) => {\n  if (bypass) return orig(frame);\n  const ox = readOffset(\"lddhx\"), oy = readOffset(\"lddzx\");\n  if (!ox && !oy) return orig(frame);\n  return orig([frame[0] + ox, frame[1] + oy, frame[2], frame[3]]);\n});\n\nfunction shiftExisting(ddx, ddy) {\n  if (!ddx && !ddy) return;\n  bypass = true;\n  try {\n    for (const win of views(\"SBSystemApertureWindow\")) {\n      const f = win.frame();\n      win.setFrame_([f[0] + ddx, f[1] + ddy, f[2], f[3]]);\n    }\n  } finally {\n    bypass = false;\n  }\n}\n\n// 启动时把偏移应用到已经存在的窗口（原插件要等 SpringBoard 下一次 setFrame 才生效）。\nshiftExisting(dx, dy);\napplied = true;\n\n// 设置改动：按新旧差值移动现有窗口；之后 SpringBoard 自己调用的 setFrame 由上面的 hook 加偏移。\nonPrefs(() => {\n  const nx = readOffset(\"lddhx\"), ny = readOffset(\"lddzx\");\n  const ddx = nx - dx, ddy = ny - dy;\n  dx = nx; dy = ny;\n  if (applied) shiftExisting(ddx, ddy);\n  log(\"偏移更新为\", dx, dy);\n});\n\n// Tweaks 页开关：关掉时把窗口挪回原位，再打开时重新套上偏移。\nonSwitch(on => {\n  if (on) {\n    dx = readOffset(\"lddhx\"); dy = readOffset(\"lddzx\");\n    shiftExisting(dx, dy);\n    applied = true;\n    log(\"开启，偏移\", dx, dy);\n  } else {\n    if (applied) shiftExisting(-dx, -dy);\n    applied = false;\n    log(\"关闭，已移回原位\");\n  }\n});\n"
+}
