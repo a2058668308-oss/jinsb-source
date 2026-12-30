@@ -1,7 +1,18 @@
 {
- "name": "灵动岛偏移源",
- "description": "灵动岛偏移（cn.llld.ldd）的 jinsb 移植版。",
+ "name": "灵动岛与视频壁纸源",
+ "description": "灵动岛偏移（cn.llld.ldd）与 Eneko 视频壁纸（cn.eneko.jinsb）的 jinsb 移植版。",
  "packages": [
+  {
+   "id": "cn.eneko.jinsb",
+   "name": "Eneko 视频壁纸",
+   "version": "1.0",
+   "author": "Traurige（jinsb 移植）",
+   "description": "把视频设为锁屏与主屏幕壁纸（移植自 Eneko 1.4，GPLv3）。",
+   "section": "界面",
+   "file": "packages/cn.eneko.jinsb-1.0.json",
+   "sha256": "e530e7b752571ffdb7aac74245dfd12c5690631c2be32743274258866afc70bd",
+   "icon": "icons/cn.eneko.jinsb.png"
+  },
   {
    "id": "cn.llld.ldd",
    "name": "灵动岛偏移",
