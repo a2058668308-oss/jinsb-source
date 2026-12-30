@@ -5,12 +5,12 @@
   {
    "id": "cn.llld.ldd",
    "name": "灵动岛偏移",
-   "version": "1.0",
+   "version": "1.2",
    "author": "来了老弟",
-   "description": "调节灵动岛（SBSystemApertureWindow）的左右、上下偏移。",
+   "description": "调节灵动岛（SBSystemApertureWindow）的左右/上下偏移，以及大小（transform 的 a/d 值）。",
    "section": "界面",
-   "file": "packages/cn.llld.ldd-1.0.json",
-   "sha256": "f96688626d255d846637475b010dde506797a0b7c012ef42703b5a510de0babc",
+   "file": "packages/cn.llld.ldd-1.2.json",
+   "sha256": "98730c9a615bb8fd0621ce9ca1994e0ef81d824004396dfbb7fe296d4b303cd2",
    "icon": "icons/cn.llld.ldd.png"
   }
  ],
