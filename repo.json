@@ -5,12 +5,12 @@
   {
    "id": "cn.eneko.jinsb",
    "name": "Eneko 视频壁纸",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Traurige（jinsb 移植）",
    "description": "把视频设为锁屏与主屏幕壁纸（移植自 Eneko 1.4，GPLv3）。",
    "section": "界面",
-   "file": "packages/cn.eneko.jinsb-1.0.json",
-   "sha256": "e530e7b752571ffdb7aac74245dfd12c5690631c2be32743274258866afc70bd",
+   "file": "packages/cn.eneko.jinsb-1.1.json",
+   "sha256": "a59ddf392ab163b49230bc565db267fa97a23cefa6701b207ee4d33f72c8d067",
    "icon": "icons/cn.eneko.jinsb.png"
   },
   {
