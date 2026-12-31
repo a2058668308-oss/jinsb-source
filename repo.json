@@ -1,6 +1,6 @@
 {
  "name": "alexis的jinsb插件源",
- "description": "灵动岛偏移、Eneko 视频壁纸、取消锁屏压暗、Metal HUD 显示、隐藏序列号（关于本机）、微信消息防撤回 等 jinsb 移植版插件。",
+ "description": "灵动岛偏移、取消锁屏压暗、Metal HUD 显示、隐藏序列号（关于本机）、微信消息防撤回 等 jinsb 移植版插件。",
  "packages": [
   {
    "id": "cn.chunqing.jinsb",
@@ -13,17 +13,6 @@
    "file": "packages/cn.chunqing.jinsb-1.0.json",
    "sha256": "1e3d44bc38342e80fd4bbfec7f6c4a65e5c35cc0ec93bdceb56a908f3a07b01c",
    "icon": "icons/cn.chunqing.jinsb.png"
-  },
-  {
-   "id": "cn.eneko.jinsb",
-   "name": "Eneko 视频壁纸",
-   "version": "1.3",
-   "author": "Traurige（jinsb 移植）",
-   "description": "把视频设为锁屏与主屏幕壁纸（移植自 Eneko 1.4，GPLv3）。",
-   "section": "界面",
-   "file": "packages/cn.eneko.jinsb-1.3.json",
-   "sha256": "25f42657e5012dcd32901e7bda28c04ccf80dd28e4c9579791732e651469cd9c",
-   "icon": "icons/cn.eneko.jinsb.png"
   },
   {
    "id": "cn.hidesn.jinsb",
