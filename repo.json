@@ -1,6 +1,6 @@
 {
  "name": "alexis的jinsb插件源",
- "description": "灵动岛偏移、取消锁屏压暗、Metal HUD 显示、隐藏序列号（关于本机）、微信消息防撤回 等 jinsb 移植版插件。",
+ "description": "灵动岛偏移、Liquid Glass 调节（Glasser）、取消锁屏压暗、Metal HUD 显示、隐藏序列号（关于本机）、微信消息防撤回 等 jinsb 移植版插件。",
  "packages": [
   {
    "id": "cn.chunqing.jinsb",
@@ -13,6 +13,17 @@
    "file": "packages/cn.chunqing.jinsb-1.0.json",
    "sha256": "1e3d44bc38342e80fd4bbfec7f6c4a65e5c35cc0ec93bdceb56a908f3a07b01c",
    "icon": "icons/cn.chunqing.jinsb.png"
+  },
+  {
+   "id": "cn.glasser.jinsb",
+   "name": "Liquid Glass 调节（Glasser）",
+   "version": "1.0",
+   "author": "jinsb 移植（原作 Mr-P0tat00 / Glasser）",
+   "description": "调节 iOS 26/27 的 Liquid Glass 材质：Dock、控制中心、文件夹、App 资源库、搜索框的模糊/透明度/调暗，以及隐藏 Dock 背景。移植自 Mr-P0tat00/Glasser 的材质调节部分。",
+   "section": "界面",
+   "file": "packages/cn.glasser.jinsb-1.0.json",
+   "sha256": "50ccf020d1d378b8139b2f9af944fec01ca9efaaea7af5bcc1f50a803db86fc5",
+   "icon": "icons/cn.glasser.jinsb.png"
   },
   {
    "id": "cn.hidesn.jinsb",
