@@ -1,0 +1,24 @@
+{
+ "id": "cn.animspeed.jinsb",
+ "name": "动画速率调整",
+ "version": "1.0",
+ "author": "jinsb 移植",
+ "description": "调整 SpringBoard 界面动画（解锁、启动/关闭 App、文件夹开合、控制中心、通知中心等）的播放速度，范围 25%–300%。",
+ "section": "界面",
+ "prefs": [
+  {
+   "key": "speedPct",
+   "title": "动画速度（%，100 = 系统原速，越大越快）",
+   "kind": "slider",
+   "default": 100,
+   "min": 25,
+   "max": 300,
+   "step": 5
+  },
+  {
+   "kind": "note",
+   "title": "只影响 SpringBoard 的界面动画：锁屏解锁、启动/关闭 App、文件夹开合、控制中心、通知中心、Dock 等。App 内部的动画由各自 App 进程播放，jinsb 只能注入 SpringBoard，管不到。滑块大于 100 加快、小于 100 变慢、100 保持系统原样（100 时不安装任何钩子）；改完从下一次动画开始生效，不用重启。若觉得动画异常或卡顿，拨回 100 即可。"
+  }
+ ],
+ "script": "// 动画速率调整 for jinsb —— 调整 SpringBoard 进程内 Core Animation 动画的播放速度。\n//\n// 原理：\n//   SpringBoard 的界面动画（解锁、启动/关闭 App、文件夹开合、控制中心、通知中心、Dock 等）\n//   最后都是一个 CAAnimation 加到 CALayer 上播放。这里 hook CALayer -addAnimation:forKey:，\n//   在动画加入图层前缩放它的时长：\n//     duration > 0 的动画：duration 改成 duration / 倍率；\n//     duration == 0 的动画（按系统默认 0.25s 播放）：speed 改成 原 speed * 倍率。\n//   CALayer 在添加时会复制动画对象，所以 orig() 调用后把传入的动画对象恢复原值，\n//   避免系统复用同一个动画模板时被重复缩放。\n//   时长变化后 Core Animation 的结束时间与 CATransaction 的完成回调一起变化，\n//   依赖完成回调的流程不会提前或卡住。动画自带的延迟（beginTime）不缩放。\n//\n// 只影响 SpringBoard 进程的动画；App 内部的动画由各 App 自己播放，jinsb 插件管不到。\n// 设置 100%（系统原速）时启动不挂钩子；从其它值调回 100% 后钩子仍在，但直接原样放行。\n\nconst state = {\n  pct: 100,       // 25..300\n  factor: 1,      // pct / 100\n  enabled: true,\n  hooked: false\n};\n\nfunction readCfg() {\n  let p = Number(pref(\"speedPct\"));\n  if (!isFinite(p) || isNaN(p)) p = 100;\n  p = Math.round(p);\n  if (p < 25) p = 25;\n  if (p > 300) p = 300;\n  state.pct = p;\n  state.factor = p / 100;\n}\n\nfunction speedText() {\n  return state.pct + \"%（\" + state.factor + \"x）\";\n}\n\nfunction install() {\n  if (state.hooked) return true;\n  if (!cls(\"CALayer\")) {\n    log(\"动画速率：SpringBoard 里找不到 CALayer，无法挂钩子\");\n    return false;\n  }\n  const ok = hook(\"CALayer\", \"addAnimation:forKey:\", (self, orig, anim, key) => {\n    if (!state.enabled || state.factor === 1 || !anim) return orig();\n    let oldDur = -1, oldSpeed = -1;\n    try {\n      const d = Number(anim.duration());\n      if (isFinite(d) && d > 0) {\n        oldDur = d;\n        anim.setDuration_(d / state.factor);\n      } else {\n        let sp = Number(anim.speed());\n        if (!isFinite(sp)) sp = 1;\n        if (sp !== 0) {\n          oldSpeed = sp;\n          anim.setSpeed_(sp * state.factor);\n        }\n      }\n    } catch (e) {\n      oldDur = -1;\n      oldSpeed = -1;\n    }\n    try {\n      return orig();\n    } finally {\n      // CALayer 添加动画时会复制一份；随后把传入对象恢复原值，防止模板动画被重复缩放。\n      try { if (oldDur > 0) anim.setDuration_(oldDur); } catch (e) { }\n      try { if (oldSpeed >= 0) anim.setSpeed_(oldSpeed); } catch (e) { }\n    }\n  });\n  state.hooked = !!ok;\n  if (ok) log(\"动画速率：已挂钩子，当前速度 \" + speedText());\n  else log(\"动画速率：CALayer 的 addAnimation:forKey: 挂钩失败\");\n  return state.hooked;\n}\n\nreadCfg();\nif (state.factor !== 1) {\n  install();\n} else {\n  log(\"动画速率：速度为 100%（系统原速），不挂钩子\");\n}\n\nonPrefs(() => {\n  readCfg();\n  if (state.factor === 1) {\n    log(\"动画速率：速度为 100%（系统原速）\" + (state.hooked ? \"，钩子保留但原样放行\" : \"\"));\n    return;\n  }\n  if (!install()) return;\n  log(\"动画速率：速度改为 \" + speedText() + \"，下一次动画开始生效\");\n});\n\nonSwitch(on => {\n  state.enabled = !!on;\n  readCfg();\n  if (!state.enabled) {\n    log(\"动画速率：已关闭，动画保持原速\");\n    return;\n  }\n  if (state.factor === 1) {\n    log(\"动画速率：已开启，当前为系统原速 100%\");\n    return;\n  }\n  if (install()) log(\"动画速率：已开启，速度 \" + speedText());\n});\n"
+}

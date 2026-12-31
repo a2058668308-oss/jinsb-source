@@ -1,7 +1,18 @@
 {
  "name": "alexis的jinsb插件源",
- "description": "灵动岛偏移、Liquid Glass 调节（Glasser）、取消锁屏压暗、Metal HUD 显示、隐藏序列号（关于本机）、微信消息防撤回 等 jinsb 移植版插件。",
+ "description": "灵动岛偏移、动画速率调整、Liquid Glass 调节（Glasser）、取消锁屏压暗、Metal HUD 显示、隐藏序列号（关于本机）、微信消息防撤回 等 jinsb 移植版插件。",
  "packages": [
+  {
+   "id": "cn.animspeed.jinsb",
+   "name": "动画速率调整",
+   "version": "1.0",
+   "author": "jinsb 移植",
+   "description": "调整 SpringBoard 界面动画（解锁、启动/关闭 App、文件夹开合、控制中心、通知中心等）的播放速度，范围 25%–300%。",
+   "section": "界面",
+   "file": "packages/cn.animspeed.jinsb-1.0.json",
+   "sha256": "70311f7a6cade6b8aef824bfc3cb3a5c64ff6de4c110baf677ff1ffc49cfe942",
+   "icon": "icons/cn.animspeed.jinsb.png"
+  },
   {
    "id": "cn.chunqing.jinsb",
    "name": "微信消息防撤回",
