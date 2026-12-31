@@ -5,12 +5,12 @@
   {
    "id": "cn.animspeed.jinsb",
    "name": "动画速率调整",
-   "version": "1.0",
+   "version": "1.1",
    "author": "jinsb 移植",
-   "description": "调整 SpringBoard 界面动画（解锁、启动/关闭 App、文件夹开合、控制中心、通知中心等）的播放速度，范围 25%–300%。",
+   "description": "调整 SpringBoard 界面动画（解锁、启动/关闭 App、文件夹开合、控制中心、通知中心等）的播放速度，范围 50%–300%。1.1：改为直接修改 UIKit 的全局动画拖拽系数（UIAnimationDragCoefficient），和 DarkSword 的 override_drag_coefficient 同一原理。",
    "section": "界面",
-   "file": "packages/cn.animspeed.jinsb-1.0.json",
-   "sha256": "70311f7a6cade6b8aef824bfc3cb3a5c64ff6de4c110baf677ff1ffc49cfe942",
+   "file": "packages/cn.animspeed.jinsb-1.1.json",
+   "sha256": "0ec77eddb89e65bd405bfa5141efc414c99a12fbb48c68c247e8dd81c96a2364",
    "icon": "icons/cn.animspeed.jinsb.png"
   },
   {
